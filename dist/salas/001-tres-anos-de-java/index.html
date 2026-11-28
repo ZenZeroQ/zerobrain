@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tres años intentando aprender Java — ZeroBrain</title>
+<meta name="description" content="Estudié Java durante años por tutoriales y Stack Overflow sin lograr entenderlo. Ese fue el punto de partida de todo.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Tres años intentando aprender Java — ZeroBrain">
+<meta property="og:description" content="Estudié Java durante años por tutoriales y Stack Overflow sin lograr entenderlo. Ese fue el punto de partida de todo.">
+<meta property="og:type" content="article">
+<link rel="alternate" type="text/markdown" href="https://zerobrain.zenzori.cl/salas/001-tres-anos-de-java/index.md">
+<link rel="describedby" type="text/plain" href="https://zerobrain.zenzori.cl/llms.txt">
+
+<style>
+/* ─────────────────────────────────────────────────────────────
+   ZeroBrain — hoja de estilo
+   Sin JavaScript, sin dependencias, sin fuentes externas.
+   ───────────────────────────────────────────────────────────── */
+
+:root{
+  --bg:#10120f;
+  --bg-2:#171a15;
+  --bg-3:#1e221c;
+  --line:#2c312a;
+  --line-2:#3a4038;
+  --tx:#e8e6df;
+  --tx-2:#b3b1a6;
+  --tx-3:#8b8a80;
+  --sage:#7fb186;
+  --clay:#d9a05b;
+  --lav:#a89bd4;
+  --azul:#6fa8c4;
+  --rosa:#cf8b8b;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --serif:ui-serif,Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --maxw:1120px;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--tx);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--sage);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:var(--mono);font-size:.88em;background:var(--bg-3);padding:.15em .42em;border-radius:4px;color:#cfe6cf}
+pre{background:var(--bg-3);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow:auto}
+pre code{background:none;padding:0;color:#d6e3d0}
+hr{border:0;border-top:1px solid var(--line);margin:44px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ── portada ─────────────────────────────────────────────── */
+.portada{
+  max-width:var(--maxw);margin:0 auto;padding:72px 24px 40px;
+  border-bottom:1px solid var(--line);
+}
+.kicker{
+  margin:0 0 18px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--tx-3);font-weight:600;
+}
+.kicker a{color:var(--tx-3)}
+.kicker a:hover{color:var(--sage)}
+.portada h1{
+  margin:0 0 20px;font-size:clamp(40px,8vw,76px);line-height:1.02;
+  letter-spacing:-.035em;font-weight:700;
+}
+.lema{
+  margin:0 0 26px;font-size:clamp(19px,2.6vw,27px);line-height:1.42;
+  color:var(--sage);font-weight:500;max-width:22ch;
+}
+.bajada{
+  margin:0;max-width:60ch;color:var(--tx-2);font-size:17px;
+}
+
+/* ── secciones ────────────────────────────────────────────── */
+section{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.mapa{padding:52px 24px 8px}
+.mapa svg{display:block;width:100%;height:auto;max-width:1000px;margin:0 auto}
+.nodo-link:hover .tl{fill:#fff}
+.nodo-link:hover .nodo{fill-opacity:.18}
+
+.seccion-t{
+  font-size:12px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--tx-3);font-weight:700;margin:0 0 20px;
+}
+
+.leyenda-wrap{padding:44px 24px 8px}
+.leyenda{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px}
+.leyenda li{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--tx-2)}
+.punto{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
+.nota{color:var(--tx-3);font-size:14px;max-width:66ch;margin:0}
+.nota strong{color:var(--tx-2)}
+
+/* ── índice ───────────────────────────────────────────────── */
+.indice{padding:44px 24px 20px;counter-reset:sala}
+.ala{
+  font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
+  color:var(--color);margin:44px 0 6px;padding-bottom:8px;
+  border-bottom:1px solid var(--line);
+}
+.ala:first-child{margin-top:0}
+.ala-desc{margin:0 0 16px;color:var(--tx-3);font-size:14.5px;max-width:66ch}
+.lista-salas{list-style:none;margin:0 0 12px;padding:0}
+.lista-salas li{
+  counter-increment:sala;padding:18px 0;border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:44px 1fr;gap:0 14px;align-items:start;
+}
+.lista-salas li > div{min-width:0}
+.lista-salas li::before{
+  content:counter(sala,decimal-leading-zero);
+  font-family:var(--mono);font-size:12px;color:var(--tx-3);padding-top:5px;
+}
+.lista-salas a{font-size:18px;font-weight:600;color:var(--tx);letter-spacing:-.01em}
+.lista-salas a:hover{color:var(--sage);text-decoration:none}
+.lista-salas .meta{font-size:12.5px;color:var(--tx-3);margin-left:8px}
+.lista-salas .res{color:var(--tx-2);font-size:15px;max-width:72ch}
+
+/* ── sala ─────────────────────────────────────────────────── */
+.es-sala .sala{max-width:760px;padding:56px 24px 20px}
+.sala-head{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:34px}
+.sala-head h1{
+  margin:0 0 14px;font-size:clamp(30px,5vw,44px);line-height:1.1;
+  letter-spacing:-.03em;font-weight:700;
+}
+.sala-head .res{color:var(--tx-2);font-size:17.5px;margin:0 0 4px;max-width:62ch}
+.tags{margin:14px 0 0}
+.tag{
+  display:inline-block;font-size:11.5px;color:var(--tx-3);border:1px solid var(--line);
+  border-radius:999px;padding:2px 9px;margin:0 5px 5px 0;
+}
+.bloque{margin:0 0 38px}
+.bloque-t{
+  font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;
+  color:var(--tx-3);margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);
+}
+.bloque-proceso .bloque-t{color:var(--clay)}
+.bloque-artefacto .bloque-t{color:var(--sage)}
+.bloque-relato p{font-family:var(--serif);font-size:17.5px;line-height:1.72;max-width:66ch}
+.bloque-relato h2,.bloque h2{font-size:22px;letter-spacing:-.015em;margin:36px 0 12px;font-weight:650}
+.bloque h3{font-size:18px;margin:28px 0 10px;font-weight:650}
+.bloque p{color:var(--tx-2)}
+.bloque ul,.bloque ol{max-width:66ch}
+.bloque li{color:var(--tx-2);margin:.35em 0}
+.bloque strong{color:var(--tx);font-weight:650}
+.bloque blockquote{
+  margin:22px 0;padding:4px 0 4px 20px;border-left:2px solid var(--line-2);
+  color:var(--tx-3);font-family:var(--serif);font-size:17px;font-style:italic;
+}
+.bloque blockquote p{margin:.5em 0}
+.bloque blockquote.cita{
+  margin:26px 0;padding:2px 0 2px 22px;border-left:3px solid var(--clay);
+  color:var(--tx);font-family:var(--serif);font-size:19px;font-style:italic;line-height:1.55;
+}
+.bloque-artefacto blockquote.cita{border-left-color:var(--sage)}
+.bloque blockquote.cita p{margin:.3em 0}
+.bloque table{width:100%;border-collapse:collapse;margin:22px 0;font-size:14.5px}
+.bloque th,.bloque td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+.bloque th{color:var(--tx);font-weight:650;background:var(--bg-2)}
+.bloque td{color:var(--tx-2)}
+.bloque img{max-width:100%;border-radius:10px;border:1px solid var(--line)}
+
+.hilo{
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  margin-top:48px;padding-top:24px;border-top:1px solid var(--line);
+}
+.nav-item{font-size:14px;color:var(--tx-3);max-width:44%}
+.nav-item:hover{color:var(--sage)}
+.nav-next{text-align:right;margin-left:auto}
+
+.pie{
+  max-width:var(--maxw);margin:0 auto;padding:40px 24px 60px;
+  border-top:1px solid var(--line);margin-top:60px;
+}
+.pie p{color:var(--tx-3);font-size:13px;margin:0}
+
+/* ── transcripción: el diálogo crudo ─────────────────────────────────── */
+.es-transcripcion .transcripcion{max-width:820px;padding:56px 24px 20px}
+.es-transcripcion .transcripcion h1{
+  font-size:34px;letter-spacing:-.02em;margin:6px 0 10px;font-weight:700;
+}
+.es-transcripcion .transcripcion .res{color:var(--tx-2);font-size:17px;margin:0;max-width:64ch}
+
+.dialogo{margin-top:8px}
+.turno{
+  padding:22px 0;border-top:1px solid var(--line);
+}
+.turno:first-child{border-top:none;padding-top:4px}
+.turno-quien{
+  font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;
+  margin-bottom:12px;
+}
+.turno-yo .turno-quien{color:var(--clay)}
+.turno-ia .turno-quien{color:var(--sage)}
+.turno-cuerpo{color:var(--tx-2);font-size:16.5px;line-height:1.72}
+.turno-cuerpo p{margin:0 0 1em}
+.turno-cuerpo p:last-child{margin-bottom:0}
+.turno-cuerpo h2{font-size:20px;margin:30px 0 10px;font-weight:650;color:var(--tx)}
+.turno-cuerpo h3{font-size:17px;margin:24px 0 8px;font-weight:650;color:var(--tx)}
+.turno-cuerpo ul,.turno-cuerpo ol{margin:0 0 1em;padding-left:22px}
+.turno-cuerpo li{margin:.3em 0}
+.turno-cuerpo strong{color:var(--tx);font-weight:650}
+.turno-cuerpo blockquote{
+  margin:18px 0;padding:2px 0 2px 18px;border-left:2px solid var(--line-2);
+  color:var(--tx-3);font-family:var(--serif);font-style:italic;
+}
+.turno-cuerpo table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px}
+.turno-cuerpo th,.turno-cuerpo td{
+  border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;
+}
+.turno-cuerpo th{color:var(--tx);font-weight:650;background:var(--bg-2)}
+.turno-cuerpo td{color:var(--tx-2)}
+
+@media (max-width:640px){
+  .portada{padding:48px 20px 32px}
+  section,.mapa,.indice,.leyenda-wrap{padding-left:20px;padding-right:20px}
+  .lista-salas li{grid-template-columns:34px 1fr}
+  .lista-salas .meta{display:block;margin:4px 0 0}
+  .es-sala .sala{padding:40px 20px 20px}
+  .es-transcripcion .transcripcion{padding:40px 20px 20px}
+  .es-transcripcion .transcripcion h1{font-size:27px}
+  .turno-cuerpo{font-size:16px}
+  .turno-cuerpo table{font-size:13px}
+  .turno-cuerpo th,.turno-cuerpo td{padding:7px 8px}
+}
+
+@media print{
+  body{background:#fff;color:#111}
+  a{color:#111}
+}
+
+.ver-transcripcion{margin:16px 0 0}
+.ver-transcripcion a{
+  display:inline-block;font-size:14.5px;color:var(--clay);
+  border:1px solid var(--line-2);border-radius:999px;padding:7px 16px;
+  transition:border-color .15s,color .15s;
+}
+.ver-transcripcion a:hover{border-color:var(--clay);color:var(--clay)}
+
+</style>
+</head>
+<body class="es-sala">
+
+<article class="sala">
+  <header class="sala-head">
+    <p class="kicker"><a href="../../">ZeroBrain</a> · Lo que no salió · <time datetime="2023-06-01">1 de junio de 2023</time></p>
+    <h1>Tres años intentando aprender Java</h1>
+    <p class="res">Estudié Java durante años por tutoriales y Stack Overflow sin lograr entenderlo. Ese fue el punto de partida de todo.</p>
+    <p class="tags"><span class="tag">java</span> <span class="tag">aprendizaje</span> <span class="tag">fracaso</span></p>
+    
+  </header>
+  <section class="bloque bloque-proceso">
+<h2 class="bloque-t">El proceso</h2>
+<p>La rutina era esta, todos los días, durante años:</p>
+<ol>
+<li>Abrir un tutorial. Copiar el ejemplo.</li>
+<li>Pegarlo en IntelliJ. Que compile.</li>
+<li>Cambiar una variable. Romperlo.</li>
+<li>Buscar el error en Google. Copiar la corrección.</li>
+<li>Repetir.</li>
+</ol>
+<p>El paso 3 y el 4 son el problema. Nunca entendí por qué se rompía; solo que había una forma fija de arreglarlo.</p>
+<h2 id="la-frase-que-lo-destap">La frase que lo destapó</h2>
+<p>En una conversación con un asistente, en medio de algo que ni siquiera era Java, me dijo algo que no esperaba:</p>
+<blockquote class="cita"><em>"No necesitás saber responder esto. Necesitás saber qué preguntarle."</em></blockquote>
+<p>No me enseñó Java. Me cambió la pregunta.</p>
+</section>
+<section class="bloque bloque-artefacto">
+<h2 class="bloque-t">El resultado</h2>
+<p>Nada. Y esa es la sala.</p>
+<p>No hay artefacto, no hay link, no hay repo. Después de tres años de effort, el resultado tangible de aprender Java por mi cuenta fue:</p>
+<ul>
+<li>Una carpeta con ejercicios copiados.</li>
+<li>Ningún proyecto propio terminado.</li>
+<li>Y, sin embargo, la razón de que hoy exista este sitio.</li>
+</ul>
+<p>Some people would call this a failure. It was the most useful thing that happened to me, because it taught me what <strong>not</strong> to do — y esa lección es la que después se volvió método.</p>
+<blockquote><p>Un proyecto fallido que te dice exactamente por qué no funcionó vale más que un proyecto exitoso que no entendés.</p></blockquote>
+<p>La siguiente sala es la primera vez que hablé con una IA en serio. No salió un proyecto: salió un diagnóstico.</p>
+</section>
+<section class="bloque bloque-relato">
+<h2 id="lo-que-pas">Lo que pasó</h2>
+<p>Este es el origen. Antes de ZeroBrain hubo un intento largo, serio y fallido.</p>
+<p>El plan era el de siempre: un curso, un libro, ejercicios, un proyecto chico. Tres años. Lo que produjo fue una colección de ejemplos copiados que no entendía.</p>
+<h2 id="por-qu-lo-dej">Por qué lo dejé</h2>
+<p>No fue falta de esfuerzo. El problema era otro, y lo supe tarde:</p>
+<p><strong>Yo estaba copiando soluciones en lugar de construir modelos mentales.</strong> Sabía qué escribir, no por qué. Y cuando algo se rompía, no tenía forma de hipótesis para resolverlo — solo búsqueda.</p>
+<p>Eso, en el mundo de la programación, es una pared. No se cruza con más tutoriales.</p>
+<h2 id="el-giro">El giro</h2>
+<p>Lo que cambió no fue el material. Fue que dejé de ser yo quien escribía el código y empecé a ser yo quien <strong>dirigía</strong> el código: le describía lo que quería, evaluaba lo que me devolvía, y entendía por qué estaba mal.</p>
+<p>Ahí la cosa encajó. No porque la IA supiera más que yo —sabía menos, en el fondo— sino porque <strong>yo tenía que preguntar para pedir algo.</strong> Eso sí lo aprendí.</p>
+<blockquote><p>Lo que no me enseñaron tres años de tutoriales: que no necesitaba saber escribir, necesitaba saber <strong>describir</strong>.</p></blockquote>
+<p>Lo que viene después de esta sala es la primera conversación con una IA. No terminó en un proyecto. Terminó en otra cosa.</p>
+</section>
+  <nav class="hilo"><span></span><a class="nav-item nav-next" href="../002-la-primera-conversacion/">La primera conversación →</a></nav>
+</article>
+
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Tres años intentando aprender Java",
+  "description": "Estudié Java durante años por tutoriales y Stack Overflow sin lograr entenderlo. Ese fue el punto de partida de todo.",
+  "dateCreated": "2023-06-01",
+  "url": "https://zerobrain.zenzori.cl/salas/001-tres-anos-de-java/",
+  "inLanguage": "es",
+  "keywords": "java, aprendizaje, fracaso",
+  "author": {
+    "@type": "Person",
+    "name": "Daniel"
+  }
+}</script>
+</body>
+</html>

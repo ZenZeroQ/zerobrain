@@ -1,0 +1,40 @@
+{
+  "sitio": {
+    "titulo": "ZeroBrain",
+    "kicker": "Un laberinto de cosas que aprendí con IA",
+    "lema": "Cerebro cero. Todo lo demás, lo aprendí con IA.",
+    "bajada": "Empecé sin saber casi nada de programación. Este es el recorrido: las conversaciones, los callejones sin salida, y lo que quedó al final de cada uno.",
+    "descripcion": "ZeroBrain es un laberinto de salas. Cada sala documenta una conversación con una IA y el artefacto que salió de ella. El recorrido es cronológico: es un mapa de cómo una persona sin idea de programación terminó construyendo cosas.",
+    "base_url": "https://zerobrain.zenzori.cl",
+    "autor": "Daniel"
+  },
+  "mapa": {
+    "por_fila": null
+  },
+  "alas": [
+    {
+      "clave": "proceso",
+      "nombre": "El proceso",
+      "color": "#d9a05b",
+      "descripcion": "Las conversaciones. No el resultado: cómo se llega a él, qué se eligió y qué se dejó en el camino."
+    },
+    {
+      "clave": "proyecto",
+      "nombre": "Lo que salió",
+      "color": "#7fb186",
+      "descripcion": "Cosas que quedaron funcionando. Sistemas, apps, cuentas de correo, automatizaciones."
+    },
+    {
+      "clave": "escritura",
+      "nombre": "Lo escrito",
+      "color": "#a89bd4",
+      "descripcion": "Cuentos, ensayos y textos que salieron de una sesión con un modelo."
+    },
+    {
+      "clave": "fracaso",
+      "nombre": "Lo que no salió",
+      "color": "#cf8b8b",
+      "descripcion": "Callejones sin salida. Errores de la IA, ideas que no cuadraron, proyectos que se quedaron en el intento."
+    }
+  ]
+}
