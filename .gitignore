@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# dist/ se genera solo: Netlify corre `python3 build.py` en cada despliegue.
+# Si preferís publicarlo a mano, borrá esta línea y subí la carpeta dist/.
+dist/
+
+# Las capturas son de trabajo: se regeneran con ../capturar-zerobrain.py
+capturas/
