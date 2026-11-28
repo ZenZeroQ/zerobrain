@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hola, desde mi propio correo — ZeroBrain</title>
+<meta name="description" content="El sistema de Nutrir enviaba los códigos de acceso con el SMTP por defecto de Supabase: dos emails por hora. Monté un servicio propio con Resend, mi dominio y Cloudflare.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Hola, desde mi propio correo — ZeroBrain">
+<meta property="og:description" content="El sistema de Nutrir enviaba los códigos de acceso con el SMTP por defecto de Supabase: dos emails por hora. Monté un servicio propio con Resend, mi dominio y Cloudflare.">
+<meta property="og:type" content="article">
+<link rel="alternate" type="text/markdown" href="https://zerobrain.zenzori.cl/salas/005-hola-desde-mi-propio-correo/index.md">
+<link rel="describedby" type="text/plain" href="https://zerobrain.zenzori.cl/llms.txt">
+
+<style>
+/* ─────────────────────────────────────────────────────────────
+   ZeroBrain — hoja de estilo
+   Sin JavaScript, sin dependencias, sin fuentes externas.
+   ───────────────────────────────────────────────────────────── */
+
+:root{
+  --bg:#10120f;
+  --bg-2:#171a15;
+  --bg-3:#1e221c;
+  --line:#2c312a;
+  --line-2:#3a4038;
+  --tx:#e8e6df;
+  --tx-2:#b3b1a6;
+  --tx-3:#8b8a80;
+  --sage:#7fb186;
+  --clay:#d9a05b;
+  --lav:#a89bd4;
+  --azul:#6fa8c4;
+  --rosa:#cf8b8b;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --serif:ui-serif,Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --maxw:1120px;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--tx);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--sage);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:var(--mono);font-size:.88em;background:var(--bg-3);padding:.15em .42em;border-radius:4px;color:#cfe6cf}
+pre{background:var(--bg-3);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow:auto}
+pre code{background:none;padding:0;color:#d6e3d0}
+hr{border:0;border-top:1px solid var(--line);margin:44px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ── portada ─────────────────────────────────────────────── */
+.portada{
+  max-width:var(--maxw);margin:0 auto;padding:72px 24px 40px;
+  border-bottom:1px solid var(--line);
+}
+.kicker{
+  margin:0 0 18px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--tx-3);font-weight:600;
+}
+.kicker a{color:var(--tx-3)}
+.kicker a:hover{color:var(--sage)}
+.portada h1{
+  margin:0 0 20px;font-size:clamp(40px,8vw,76px);line-height:1.02;
+  letter-spacing:-.035em;font-weight:700;
+}
+.lema{
+  margin:0 0 26px;font-size:clamp(19px,2.6vw,27px);line-height:1.42;
+  color:var(--sage);font-weight:500;max-width:22ch;
+}
+.bajada{
+  margin:0;max-width:60ch;color:var(--tx-2);font-size:17px;
+}
+
+/* ── secciones ────────────────────────────────────────────── */
+section{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.mapa{padding:52px 24px 8px}
+.mapa svg{display:block;width:100%;height:auto;max-width:1000px;margin:0 auto}
+.nodo-link:hover .tl{fill:#fff}
+.nodo-link:hover .nodo{fill-opacity:.18}
+
+.seccion-t{
+  font-size:12px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--tx-3);font-weight:700;margin:0 0 20px;
+}
+
+.leyenda-wrap{padding:44px 24px 8px}
+.leyenda{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px}
+.leyenda li{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--tx-2)}
+.punto{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
+.nota{color:var(--tx-3);font-size:14px;max-width:66ch;margin:0}
+.nota strong{color:var(--tx-2)}
+
+/* ── índice ───────────────────────────────────────────────── */
+.indice{padding:44px 24px 20px;counter-reset:sala}
+.ala{
+  font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
+  color:var(--color);margin:44px 0 6px;padding-bottom:8px;
+  border-bottom:1px solid var(--line);
+}
+.ala:first-child{margin-top:0}
+.ala-desc{margin:0 0 16px;color:var(--tx-3);font-size:14.5px;max-width:66ch}
+.lista-salas{list-style:none;margin:0 0 12px;padding:0}
+.lista-salas li{
+  counter-increment:sala;padding:18px 0;border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:44px 1fr;gap:0 14px;align-items:start;
+}
+.lista-salas li > div{min-width:0}
+.lista-salas li::before{
+  content:counter(sala,decimal-leading-zero);
+  font-family:var(--mono);font-size:12px;color:var(--tx-3);padding-top:5px;
+}
+.lista-salas a{font-size:18px;font-weight:600;color:var(--tx);letter-spacing:-.01em}
+.lista-salas a:hover{color:var(--sage);text-decoration:none}
+.lista-salas .meta{font-size:12.5px;color:var(--tx-3);margin-left:8px}
+.lista-salas .res{color:var(--tx-2);font-size:15px;max-width:72ch}
+
+/* ── sala ─────────────────────────────────────────────────── */
+.es-sala .sala{max-width:760px;padding:56px 24px 20px}
+.sala-head{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:34px}
+.sala-head h1{
+  margin:0 0 14px;font-size:clamp(30px,5vw,44px);line-height:1.1;
+  letter-spacing:-.03em;font-weight:700;
+}
+.sala-head .res{color:var(--tx-2);font-size:17.5px;margin:0 0 4px;max-width:62ch}
+.tags{margin:14px 0 0}
+.tag{
+  display:inline-block;font-size:11.5px;color:var(--tx-3);border:1px solid var(--line);
+  border-radius:999px;padding:2px 9px;margin:0 5px 5px 0;
+}
+.bloque{margin:0 0 38px}
+.bloque-t{
+  font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;
+  color:var(--tx-3);margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);
+}
+.bloque-proceso .bloque-t{color:var(--clay)}
+.bloque-artefacto .bloque-t{color:var(--sage)}
+.bloque-relato p{font-family:var(--serif);font-size:17.5px;line-height:1.72;max-width:66ch}
+.bloque-relato h2,.bloque h2{font-size:22px;letter-spacing:-.015em;margin:36px 0 12px;font-weight:650}
+.bloque h3{font-size:18px;margin:28px 0 10px;font-weight:650}
+.bloque p{color:var(--tx-2)}
+.bloque ul,.bloque ol{max-width:66ch}
+.bloque li{color:var(--tx-2);margin:.35em 0}
+.bloque strong{color:var(--tx);font-weight:650}
+.bloque blockquote{
+  margin:22px 0;padding:4px 0 4px 20px;border-left:2px solid var(--line-2);
+  color:var(--tx-3);font-family:var(--serif);font-size:17px;font-style:italic;
+}
+.bloque blockquote p{margin:.5em 0}
+.bloque blockquote.cita{
+  margin:26px 0;padding:2px 0 2px 22px;border-left:3px solid var(--clay);
+  color:var(--tx);font-family:var(--serif);font-size:19px;font-style:italic;line-height:1.55;
+}
+.bloque-artefacto blockquote.cita{border-left-color:var(--sage)}
+.bloque blockquote.cita p{margin:.3em 0}
+.bloque table{width:100%;border-collapse:collapse;margin:22px 0;font-size:14.5px}
+.bloque th,.bloque td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+.bloque th{color:var(--tx);font-weight:650;background:var(--bg-2)}
+.bloque td{color:var(--tx-2)}
+.bloque img{max-width:100%;border-radius:10px;border:1px solid var(--line)}
+
+.hilo{
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  margin-top:48px;padding-top:24px;border-top:1px solid var(--line);
+}
+.nav-item{font-size:14px;color:var(--tx-3);max-width:44%}
+.nav-item:hover{color:var(--sage)}
+.nav-next{text-align:right;margin-left:auto}
+
+.pie{
+  max-width:var(--maxw);margin:0 auto;padding:40px 24px 60px;
+  border-top:1px solid var(--line);margin-top:60px;
+}
+.pie p{color:var(--tx-3);font-size:13px;margin:0}
+
+/* ── transcripción: el diálogo crudo ─────────────────────────────────── */
+.es-transcripcion .transcripcion{max-width:820px;padding:56px 24px 20px}
+.es-transcripcion .transcripcion h1{
+  font-size:34px;letter-spacing:-.02em;margin:6px 0 10px;font-weight:700;
+}
+.es-transcripcion .transcripcion .res{color:var(--tx-2);font-size:17px;margin:0;max-width:64ch}
+
+.dialogo{margin-top:8px}
+.turno{
+  padding:22px 0;border-top:1px solid var(--line);
+}
+.turno:first-child{border-top:none;padding-top:4px}
+.turno-quien{
+  font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;
+  margin-bottom:12px;
+}
+.turno-yo .turno-quien{color:var(--clay)}
+.turno-ia .turno-quien{color:var(--sage)}
+.turno-cuerpo{color:var(--tx-2);font-size:16.5px;line-height:1.72}
+.turno-cuerpo p{margin:0 0 1em}
+.turno-cuerpo p:last-child{margin-bottom:0}
+.turno-cuerpo h2{font-size:20px;margin:30px 0 10px;font-weight:650;color:var(--tx)}
+.turno-cuerpo h3{font-size:17px;margin:24px 0 8px;font-weight:650;color:var(--tx)}
+.turno-cuerpo ul,.turno-cuerpo ol{margin:0 0 1em;padding-left:22px}
+.turno-cuerpo li{margin:.3em 0}
+.turno-cuerpo strong{color:var(--tx);font-weight:650}
+.turno-cuerpo blockquote{
+  margin:18px 0;padding:2px 0 2px 18px;border-left:2px solid var(--line-2);
+  color:var(--tx-3);font-family:var(--serif);font-style:italic;
+}
+.turno-cuerpo table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px}
+.turno-cuerpo th,.turno-cuerpo td{
+  border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;
+}
+.turno-cuerpo th{color:var(--tx);font-weight:650;background:var(--bg-2)}
+.turno-cuerpo td{color:var(--tx-2)}
+
+@media (max-width:640px){
+  .portada{padding:48px 20px 32px}
+  section,.mapa,.indice,.leyenda-wrap{padding-left:20px;padding-right:20px}
+  .lista-salas li{grid-template-columns:34px 1fr}
+  .lista-salas .meta{display:block;margin:4px 0 0}
+  .es-sala .sala{padding:40px 20px 20px}
+  .es-transcripcion .transcripcion{padding:40px 20px 20px}
+  .es-transcripcion .transcripcion h1{font-size:27px}
+  .turno-cuerpo{font-size:16px}
+  .turno-cuerpo table{font-size:13px}
+  .turno-cuerpo th,.turno-cuerpo td{padding:7px 8px}
+}
+
+@media print{
+  body{background:#fff;color:#111}
+  a{color:#111}
+}
+
+.ver-transcripcion{margin:16px 0 0}
+.ver-transcripcion a{
+  display:inline-block;font-size:14.5px;color:var(--clay);
+  border:1px solid var(--line-2);border-radius:999px;padding:7px 16px;
+  transition:border-color .15s,color .15s;
+}
+.ver-transcripcion a:hover{border-color:var(--clay);color:var(--clay)}
+
+</style>
+</head>
+<body class="es-sala">
+
+<article class="sala">
+  <header class="sala-head">
+    <p class="kicker"><a href="../../">ZeroBrain</a> · Lo que salió · <time datetime="2026-11-26">26 de noviembre de 2026</time></p>
+    <h1>Hola, desde mi propio correo</h1>
+    <p class="res">El sistema de Nutrir enviaba los códigos de acceso con el SMTP por defecto de Supabase: dos emails por hora. Monté un servicio propio con Resend, mi dominio y Cloudflare.</p>
+    <p class="tags"><span class="tag">email</span> <span class="tag">resend</span> <span class="tag">cloudflare</span> <span class="tag">dns</span> <span class="tag">supabase</span></p>
+    
+  </header>
+  <section class="bloque bloque-proceso">
+<h2 class="bloque-t">El proceso</h2>
+<p>El trabajo real fueron las preguntas, no la configuración.</p>
+<h2 id="1-por-qu-dos-emails-por-hora">1. ¿Por qué dos emails por hora?</h2>
+<p>Leí la documentación en vez de adivinar. La respuesta fue bastante menos dramática de lo que temía: el límite era <strong>por hora, no por día</strong>, y el servicio por defecto solo entregaba a direcciones del equipo.</p>
+<p>Ahí apareció el dato que me hizo aceptar la solución: desde el 3 de junio de 2026, los proyectos nuevos del plan Free <strong>no pueden personalizar las plantillas de email</strong> mientras usen el SMTP por defecto. Con SMTP custom, esa restricción se levanta.</p>
+<p>O sea: el servicio de prueba no era solo lento. Era <strong>limitado en capacidades</strong> que yo necesitaba.</p>
+<h2 id="2-el-c-digo-o-el-enlace">2. El código o el enlace</h2>
+<p>El sistema pedía un código de 6 dígitos, pero el email llegaba con un link. Parecía un bug; era una decisión de configuración.</p>
+<p>En Supabase, lo que el usuario recibe depende de <strong>la plantilla</strong>, no del código de la app:</p>
+<ul>
+<li>Si la plantilla contiene <code>{{ .ConfirmationURL }}</code> → llega un link.</li>
+<li>Si contiene <code>{{ .Token }}</code> → llega el código de 6 dígitos.</li>
+</ul>
+<p>Sumado a un detalle que no había considerado: <strong>los escáneres de correo corporativo abren los links automáticamente</strong> para verificar malware, y eso consume el magic link. El síntoma clásico es <em>"el link expiró"</em> cuando nadie lo usó.</p>
+<p>Con un código de 6 dígitos, ese problema desaparece: al link no le importa que un escáner lo abra.</p>
+<p><strong>Códigos sobre links. Siempre.</strong> Para cualquier app donde entren personas reales.</p>
+<h2 id="3-d-nde-termina-el-dominio">3. ¿Dónde termina el dominio?</h2>
+<p>Acá fue donde más me equivoqué al principio. Pensé que el traspaso de proyecto era "mover unos registros DNS". No.</p>
+<p>Hay <strong>seis capas</strong>, y cada una tiene su propio mecanismo:</p>
+<table><thead><tr><th>Capa</th><th>Mecanismo</th></tr></thead><tbody><tr><td>Dominio</td><td>Registro a nombre de la Persona (registrador)</td></tr><tr><td>Resend</td><td>Invitarlo como Admin del equipo, o mover el dominio con un TXT de prueba</td></tr><tr><td>Supabase</td><td>Transfer de proyecto <strong>entre organizaciones</strong> (y Free → Free está bloqueado)</td></tr><tr><td>Vercel</td><td>Invitarlo al team</td></tr><tr><td>GitHub</td><td>Transfer del repositorio</td></tr><tr><td>Secretos</td><td>Recrear las variables de entorno en el proyecto nuevo</td></tr></tbody></table>
+<p><strong>La que duele es Supabase</strong>, y por una razón que no es técnica: los proyectos pertenecen a <em>organizaciones</em>, no a cuentas personales. Y si la organización está en plan Free, <strong>no se puede transferir a otra Free.</strong></p>
+<p>Por eso lo hice antes de que entraran datos reales de pacientes. Con datos de prueba, es un trámite. Con fichas de pacientes reales, es un problema legal.</p>
+<h2 id="4-la-lecci-n-que-se-me-va-a-quedar">4. La lección que se me va a quedar</h2>
+<blockquote><p>Todo lo que parece un problema de configuración es, en realidad, una pregunta de <strong>propiedad</strong>. "Quién tiene la clave", "quién tiene el dominio", "quién tiene los datos". Se responde antes de escribir una línea de código.</p></blockquote>
+</section>
+<section class="bloque bloque-artefacto">
+<h2 class="bloque-t">El resultado</h2>
+<p>Un sistema de correo que funciona, en un dominio propio, con una separación limpia.</p>
+<pre><code>zenzori.cl  (raíz)          →  MI correo personal
+├── MX  @          → route1/2/3.mx.cloudflare.net     [recibir]
+├── TXT @          → v=spf1 include:_spf.mx.cloudflare.net include:smtp2go ~all
+├── TXT cf2024-1._domainkey → DKIM de Cloudflare
+└── TXT _dmarc     → política DMARC
+
+mail.zenzori.cl  (subdominio) →  NUTRIR
+├── MX  send.mail  → feedback-smtp.us-east-1.amazonses.com
+├── TXT send.mail  → v=spf1 include:amazonses.com ~all
+└── TXT resend._domainkey.mail → DKIM de Resend</code></pre>
+<p>En operación:</p>
+<ul>
+<li><code>noreply@mail.zenzori.cl</code> → los códigos de acceso de Nutrir, desde el dominio correcto, con SPF y DKIM pasando.</li>
+<li><code>contacto@zenzori.cl</code> → mi Gmail, por Cloudflare Email Routing.</li>
+<li>Plantilla de email propia, en español, con la marca — cosa que el plan Free no permite con el SMTP por defecto.</li>
+<li>Límite de envío subido a lo que corresponde, no a 2 por hora.</li>
+</ul>
+<h2 id="lo-que-qued-sin-hacer">Lo que quedó sin hacer</h2>
+<ul>
+<li><strong>Responder desde <code>contacto@zenzori.cl</code></strong>: con Email Routing no se puede; hace falta SMTP2GO configurado como remitente en Gmail. Está anotado, no implementado.</li>
+<li><strong>El catch-all quedó en "Drop" y deshabilitado.</strong> A propósito: activar el reenvío total convierte el dominio en un imán de spam, y peor todavía si además está enviando correo.</li>
+</ul>
+<h2 id="la-idea-que-me-dej-m-s-tranquilo">La idea que me dejó más tranquilo</h2>
+<p>El traspaso del proyecto completo, cuando llegue, son <strong>seis pasos mecánicos y ninguno nuevo.</strong> Dominio, equipo de Resend, organización de Supabase, team de Vercel, repo de GitHub, variables de entorno.</p>
+<p>Eso se puede documentar en una página y se puede entregar. <strong>Un proyecto que se puede entregar, en realidad se entregó.</strong></p>
+</section>
+<section class="bloque bloque-relato">
+<h2 id="el-problema-en-una-l-nea">El problema, en una línea</h2>
+<p>Los pacientes entraban con un código de 6 dígitos. Ese código lo mandaba Supabase, con su servicio de correo de prueba: <strong>dos emails por hora, y solo a direcciones del equipo.</strong></p>
+<p>Con dos pacientes probando a la vez, el sistema se caía.</p>
+<h2 id="la-decisi-n">La decisión</h2>
+<p>Dos servicios, dos responsabilidades, separadas:</p>
+<table><thead><tr><th>Necesidad</th><th>Servicio</th><th>Por qué ese</th></tr></thead><tbody><tr><td><strong>Enviar</strong> los códigos de Nutrir</td><td><strong>Resend</strong> vía SMTP custom</td><td>Configuración por API key, plantillas propias, límite ajustable</td></tr><tr><td><strong>Recibir</strong> en mi propia dirección</td><td><strong>Cloudflare Email Routing</strong></td><td>Gratis, sin código, reenvía a mi Gmail</td></tr><tr><td><strong>Enviar</strong> desde mi dominio</td><td><strong>SMTP2GO</strong> (free)</td><td>DKIM y SPF automáticos, para que los replies no salgan desde mi Gmail pelado</td></tr></tbody></table>
+<h2 id="la-arquitectura-que-es-la-parte-que-me-cost">La arquitectura (que es la parte que me costó)</h2>
+<p>Todo el ruido venía de una misma pregunta: <strong>¿dónde va cada registro DNS?</strong></p>
+<p>La respuesta resultó ser la idea más útil de esta sala:</p>
+<pre><code>zenzori.cl        →  raíz:  MI correo (recibir + enviar)
+mail.zenzori.cl   →  subdominio:  NUTRIR (solo enviar)</code></pre>
+<p>Resend envía en <code>mail.zenzori.cl</code>, así que sus registros viven en <code>send.mail.zenzori.cl</code>. Cloudflare Email Routing toma los MX de la <strong>raíz</strong>. Hostnames distintos, cero conflicto.</p>
+<p><strong>Y una trampa que casi me muerde:</strong> cada dominio admite <strong>un solo registro <code>v=spf1</code></strong>. Cloudflare quería poner el suyo y SMTP2GO el suyo, y si publicabas dos, el SPF da error permanente. Se fusionan en uno:</p>
+<pre><code>v=spf1 include:_spf.mx.cloudflare.net include:&lt;smtp2go&gt; ~all</code></pre>
+<h2 id="el-bonus-que-no-esperaba">El bonus que no esperaba</h2>
+<p>Al montar el correo descubrí algo que no buscaba: que <strong>casi ninguna IA ejecuta JavaScript</strong> al leer una página. De hecho, en una auditoría de 300 de los sitios más citados por asistentes, casi el 20% de los fetches HTTP planos devolvieron una página vacía.</p>
+<p>Si tenés un sitio pensado para que las IAs lo lean, el HTML tiene que traer el contenido <strong>ya renderizado en la respuesta</strong>, no generado en el navegador.</p>
+<p>Esto —que es un sitio sobre cómo la IA me enseñó a programar— terminó siendo, él mismo, un sitio legible por IA. El círculo cerró solo.</p>
+<h2 id="y-el-modelo-de-las-salas">Y el modelo de las salas</h2>
+<p>Esta es la sala donde se decidió qué es una sala en ZeroBrain: <strong>una conversación y el artefacto que salió de ella.</strong> No una lista de cosas que hice, ni un diario. La unidad es la <strong>transformación</strong>.</p>
+</section>
+  <nav class="hilo"><a class="nav-item nav-prev" href="../004-el-pdf-de-once-paginas/">← El PDF de once páginas</a></nav>
+</article>
+
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Hola, desde mi propio correo",
+  "description": "El sistema de Nutrir enviaba los códigos de acceso con el SMTP por defecto de Supabase: dos emails por hora. Monté un servicio propio con Resend, mi dominio y Cloudflare.",
+  "dateCreated": "2026-11-26",
+  "url": "https://zerobrain.zenzori.cl/salas/005-hola-desde-mi-propio-correo/",
+  "inLanguage": "es",
+  "keywords": "email, resend, cloudflare, dns, supabase",
+  "author": {
+    "@type": "Person",
+    "name": "Daniel"
+  }
+}</script>
+</body>
+</html>
