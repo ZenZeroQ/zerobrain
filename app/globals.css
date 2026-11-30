@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #020617; /* slate-950: un negro azulado muy profundo, menos agresivo que el #000 */
+  --foreground: #cbd5e1; /* slate-300 */
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  /* Suavizado de fuentes para modo oscuro */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
