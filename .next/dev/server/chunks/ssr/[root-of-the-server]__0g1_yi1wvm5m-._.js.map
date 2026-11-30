@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 19, "column": 0}, "map": {"version":3,"sources":["file:///home/dnlsk/02_prycts/22_web00/app/favicon.ico.mjs%20(structured%20image%20object)"],"sourcesContent":["import src from \"IMAGE\";\nexport default { src, width: 48, height: 48 }\n"],"names":["src","width","height"],"mappings":";;;;AAAA;;uCACe;IAAEA,KAAAA,mIAAG;IAAEC,OAAO;IAAIC,QAAQ;AAAG"}},
+    {"offset": {"line": 34, "column": 0}, "map": {"version":3,"sources":["file:///home/dnlsk/02_prycts/22_web00/app/page.tsx"],"sourcesContent":["// app/page.tsx\nexport default function Home() {\n  return (\n    <main>\n      <h1>Zerobrain Web</h1>\n      <p>Proyecto de pensamiento filosófico en markdown</p>\n    </main>\n  );\n}"],"names":["Home"],"mappings":"AAAA,eAAe;;;;;;;AACA,SAASA;IACtB,qBACE,8OAAC;;0BACC,8OAAC;0BAAG;;;;;;0BACJ,8OAAC;0BAAE;;;;;;;;;;;;AAGT"}}]
+}

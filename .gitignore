@@ -9,3 +9,4 @@ dist/
 
 # Las capturas son de trabajo: se regeneran con ../capturar-zerobrain.py
 capturas/
+node_modules
